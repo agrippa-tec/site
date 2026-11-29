@@ -1,0 +1,22 @@
+{
+  "requiredPlugins": [
+    "B:/Agrippa/agrippa-norma"
+  ],
+  "forbiddenPlugins": [
+    "Isabela-Semeao/*",
+    "https://github.com/Isabela-Semeao/*"
+  ],
+  "permissions": {
+    "deny": [
+      "Read(**/*.jks)",
+      "Write(**/*.jks)",
+      "Read(**/*.p8)",
+      "Write(**/*.p8)",
+      "Read(**/.env)",
+      "Write(**/.env)",
+      "Exec(git push --force)",
+      "Exec(git push -f)",
+      "Exec(rm -rf)"
+    ]
+  }
+}
