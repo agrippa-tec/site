@@ -1,0 +1,25 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "RWTQZ937WM.com.agrippatec.strabo"
+        ],
+        "components": [
+          {
+            "/": "/e",
+            "?": {
+              "c": "*"
+            }
+          },
+          {
+            "/": "/e/",
+            "?": {
+              "c": "*"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
