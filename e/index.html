@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite de equipe — Strabo</title>
+<meta name="description" content="Entre em uma equipe do Strabo com um código de convite seguro.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#BA5C3A">
+<link rel="stylesheet" href="/style.css?v=2026.11.30">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/strabo-favicon-32.png">
+<style>
+.invite-wrap{max-width:680px;margin:0 auto;padding:150px 20px 70px}
+.invite-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px}
+.code{font-family:var(--mono);font-size:clamp(1.8rem,7vw,2.7rem);font-weight:800;letter-spacing:.08em;color:var(--terracota-ink);background:var(--surface-2);border:1px dashed var(--umbar);border-radius:12px;padding:14px;text-align:center;margin:18px 0;overflow-wrap:anywhere}
+.steps{padding-left:1.4em}.steps li{margin:.5em 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.actions a,.actions button{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--umbar);background:var(--surface-2);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.actions .primary{background:var(--terracota);border-color:var(--terracota);color:#fff7ea}.note{color:var(--muted);font-size:.95rem}.bad{color:#8f2d1d;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <a href="/" aria-label="Agrippa Tec — início"><img class="logo" src="/assets/agrippa-oficial-terra-trim.png" alt="Agrippa Tec" width="939" height="446" decoding="async"></a>
+</header>
+<main class="invite-wrap">
+  <article class="invite-card">
+    <p class="kicker">Strabo — Equipes</p>
+    <h1 class="disp" data-i18n="title">Convite de equipe</h1>
+    <p data-i18n="intro">Você recebeu um convite para entrar em uma equipe do Strabo.</p>
+    <div id="codeBox" class="code" hidden>STR-······</div>
+    <p id="invalid" class="bad" hidden data-i18n="invalid">Este link não tem um código de convite válido. Confira se o link foi copiado inteiro.</p>
+    <h2 class="disp" data-i18n="howTitle">Como entrar</h2>
+    <ol class="steps">
+      <li data-i18n="step1">Instale ou abra o Strabo no celular.</li>
+      <li data-i18n="step2">Entre na aba Equipes e toque em “Entrar com código”.</li>
+      <li data-i18n="step3">Cole o código, leia o aviso de localização ao vivo e aceite somente se concordar.</li>
+    </ol>
+    <div class="actions">
+      <button id="copy" class="primary" type="button" data-i18n="copy">Copiar código</button>
+      <a id="play" href="https://play.google.com/store/apps/details?id=com.agrippatec.strabo" target="_blank" rel="noopener" data-i18n="play">Abrir na Google Play</a>
+      <a id="ios" href="https://apps.apple.com/app/id6817360791" target="_blank" rel="noopener" data-i18n="ios">Abrir na App Store</a>
+    </div>
+    <p id="copied" class="note" hidden data-i18n="copied">Código copiado.</p>
+    <p class="note" data-i18n="privacy">O Strabo não guarda histórico de trajeto. A localização ao vivo só é compartilhada conforme sua escolha e a configuração da equipe.</p>
+  </article>
+</main>
+<script>
+(function(){
+'use strict';
+var T={
+en:{title:'Team invite',intro:'You received an invite to join a Strabo team.',invalid:'This link does not have a valid invite code. Check that the whole link was copied.',howTitle:'How to join',step1:'Install or open Strabo on your phone.',step2:'Open the Teams tab and tap “Join with code”.',step3:'Paste the code, read the live-location notice and accept only if you agree.',copy:'Copy code',play:'Open on Google Play',ios:'Open on the App Store',copied:'Code copied.',privacy:'Strabo does not keep route history. Live location is shared only according to your choice and the team settings.'},
+es:{title:'Invitación de equipo',intro:'Recibiste una invitación para entrar en un equipo de Strabo.',invalid:'Este enlace no tiene un código de invitación válido. Comprueba que se haya copiado completo.',howTitle:'Cómo entrar',step1:'Instala o abre Strabo en el teléfono.',step2:'Entra en la pestaña Equipos y toca “Entrar con código”.',step3:'Pega el código, lee el aviso de ubicación en vivo y acepta solo si estás de acuerdo.',copy:'Copiar código',play:'Abrir en Google Play',ios:'Abrir en App Store',copied:'Código copiado.',privacy:'Strabo no guarda historial de recorrido. La ubicación en vivo solo se comparte según tu elección y la configuración del equipo.'}
+};
+var lang=(navigator.language||'pt').slice(0,2).toLowerCase();
+if(T[lang])document.querySelectorAll('[data-i18n]').forEach(function(n){var k=n.getAttribute('data-i18n');if(T[lang][k])n.textContent=T[lang][k];});
+var params=new URLSearchParams(window.location.search);
+var raw=params.get('c')||'';
+var code=raw.toUpperCase().trim();
+var valid=/^STR-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/.test(code);
+var box=document.getElementById('codeBox');
+var copy=document.getElementById('copy');
+if(valid){box.textContent=code;box.hidden=false;}else{document.getElementById('invalid').hidden=false;copy.disabled=true;copy.style.opacity='.55';}
+copy.addEventListener('click',function(){
+ if(!valid)return;
+ var done=function(){document.getElementById('copied').hidden=false;};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,function(){fallback();});}
+ else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}
+});
+})();
+</script>
+</body>
+</html>

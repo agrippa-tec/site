@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.agrippatec.strabo",
+      "sha256_cert_fingerprints": [
+        "5C:4C:46:B5:4E:92:DA:B8:22:6A:37:68:59:92:B4:AF:E9:1A:EB:C6:3B:36:6C:0F:87:BA:5D:09:8C:10:CE:31"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.agrippatec.strabo.dev",
+      "sha256_cert_fingerprints": [
+        "3A:5F:9C:2F:8D:E6:7B:EF:24:AB:3F:14:43:0A:16:0F:64:96:CA:0E:E2:DE:F9:30:55:62:A2:8F:31:A3:57:31"
+      ]
+    }
+  }
+]
