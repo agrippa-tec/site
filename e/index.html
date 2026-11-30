@@ -55,7 +55,7 @@ if(T[lang])document.querySelectorAll('[data-i18n]').forEach(function(n){var k=n.
 var params=new URLSearchParams(window.location.search);
 var raw=params.get('c')||'';
 var code=raw.toUpperCase().trim();
-var valid=/^STR-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/.test(code);
+var valid=/^STR-[A-HJ-NP-Z2-9]{6}$/.test(code);
 var box=document.getElementById('codeBox');
 var copy=document.getElementById('copy');
 if(valid){box.textContent=code;box.hidden=false;}else{document.getElementById('invalid').hidden=false;copy.disabled=true;copy.style.opacity='.55';}
