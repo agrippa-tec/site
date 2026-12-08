@@ -63,18 +63,29 @@ da equipe possam acessá-los.</p>
 nuvem, com regras de acesso por equipe e autenticação. Não vendemos
 dados pessoais.</p>
 
-<h2>3. Localização (GPS)</h2>
+<h2>3. Localização (GPS) e presença ao vivo</h2>
 <p>No uso individual, a localização é processada localmente para mostrar
 sua posição e gravar trilhas quando você pede. Ela não é enviada à
 Agrippa.</p>
-<p>Em projetos de equipe, pode existir presença ao vivo. Quando esse
-recurso estiver permitido pela equipe e você estiver com um projeto de
-equipe aberto em primeiro plano, o app pode enviar sua posição atual,
-precisão, direção e velocidade aproximadas para mostrar sua posição aos
-membros autorizados. O modo pode ser configurado pelo administrador da
-equipe como todos, somente administrador ou desligado. Posições antigas
-não formam histórico de movimento no app; a rotina do servidor remove
-posições desatualizadas em até 24 horas.</p>
+<p>Em projetos de equipe, a presença ao vivo é uma feature central de
+campo. Quando você está com um projeto de equipe aberto e o recurso está
+permitido pela equipe e pelo aparelho, o app pode enviar posição atual,
+precisão, direção e velocidade aproximadas <strong>também com o app em
+segundo plano ou a tela apagada</strong>. A cadência é adaptativa: mais
+frequente em primeiro plano/movimento e mais espaçada em segundo
+plano/parado, chegando a aproximadamente um minuto.</p>
+<p>O objetivo é mostrar a posição atual dos membros autorizados durante o
+trabalho, não montar histórico de trajeto. O servidor mantém a última
+posição conhecida para exibição por cerca de duas horas após saída ou
+interrupção; depois ela deixa de ser exibida. Rotinas do servidor removem
+registros de presença desatualizados em até 24 horas. Se o administrador
+desligar a localização ao vivo, o app pode enviar apenas um sinal técnico
+de presença/sincronização, sem coordenadas, enquanto o projeto estiver
+aberto.</p>
+<p>O modo pode ser configurado pelo administrador como todos, somente
+administrador ou desligado. Fechar o projeto, sair da equipe, revogar a
+permissão ou encerrar o app interrompe novas publicações; a última posição
+já publicada pode continuar visível temporariamente conforme o prazo acima.</p>
 
 <h2>4. Fotos e uso de rede</h2>
 <p>Fotos feitas ou anexadas por você ficam primeiro no aparelho. Em
@@ -110,32 +121,78 @@ o serviço funcionando, prevenir abuso e diagnosticar falhas.</p>
   convites e recursos online acionados por você.</li>
 </ul>
 
-<h2>8. Lixeira, histórico e exclusão</h2>
+<h2>8. Lixeira, histórico, backups e retenção</h2>
 <p>No aparelho, itens excluídos vão primeiro para uma lixeira recuperável.
-Em projetos de equipe, o servidor também guarda histórico e lixeira para
-permitir sincronização segura, recuperação de erros e proteção contra
-perda de dados. Esvaziar a lixeira é ação explícita e remove o conteúdo
-da lixeira conforme as permissões do projeto.</p>
+Em projetos de equipe, o servidor também usa lixeira, tombstones e histórico
+de alterações para sincronizar com segurança, permitir recuperação e evitar
+que um aparelho offline apague trabalho alheio por engano.</p>
+<p>Esvaziar a lixeira remove a cópia física/local quando autorizado e tira o
+item do uso normal, mas <strong>não apaga a causalidade do histórico nem
+tombstones técnicos já sincronizados</strong>. Registros operacionais,
+histórico append-only, logs e backups podem reter dados por períodos
+necessários à segurança, auditoria, recuperação e rotação da infraestrutura.
+No piloto atual não prometemos expurgo imediato nem prazo único de apagamento
+físico de todos esses registros. Dados de projetos permanecem enquanto o
+projeto/equipe existir ou até ação autorizada de administradores, sem prejuízo
+das regras de anonimização de conta.</p>
 
 <h2>9. Como excluir sua conta</h2>
 <p>Você pode excluir a conta dentro do app, na área de Equipes, ou pelas
 instruções públicas em <a href="/excluir-conta/">agrippa.tec.br/excluir-conta</a>.
-A exclusão remove sua conta de autenticação e anonimiza seu nome nas
-equipes. Conteúdo já compartilhado pode permanecer com a equipe para não
-apagar o trabalho de outras pessoas; dados locais do aparelho não são
-apagados remotamente. Se você for administrador de uma equipe com outros
-membros, será preciso transferir a administração ou mover a equipe para
-a lixeira antes.</p>
+A exclusão remove o usuário de autenticação/e-mail, encerra vínculos e
+anonimiza seu nome nas equipes como “Ex-membro”. Conteúdo já compartilhado
+permanece com a equipe para não apagar o trabalho de outras pessoas.
+Identificadores técnicos, tombstones, histórico e backups podem permanecer
+temporariamente para integridade, segurança e rotação da infraestrutura.
+Dados locais do aparelho não são apagados remotamente. Se você for
+administrador de uma equipe com outros membros, será preciso transferir a
+administração ou mover a equipe para a lixeira antes.</p>
 
-<h2>10. Crianças</h2>
+<h2>10. Controlador, operadores e transferência internacional</h2>
+<p>Para conta, segurança e operação do serviço, o controlador é
+<strong>Agrippa Tec, desenvolvedora do Strabo, Brasil</strong>. Para conteúdo
+inserido por uma empresa, fazenda, consultoria ou órgão em uma equipe, a
+organização responsável também pode decidir finalidades e meios de tratamento;
+nesses casos a Agrippa atua como operadora ao hospedar e sincronizar conforme
+as configurações do serviço.</p>
+<p>Usamos operadores para fornecer o serviço: Supabase (hospedagem, banco de
+dados, autenticação e armazenamento), Resend (envio de e-mails de login),
+provedores de tiles como Esri/OpenStreetMap (somente quando você ativa camadas
+online) e lojas/plataformas de distribuição. Esses serviços podem processar
+dados fora do Brasil. Usamos a transferência apenas para operar o serviço e
+adotamos controles razoáveis de segurança. Não vendemos dados pessoais.</p>
+
+<h2>11. Finalidades e bases legais</h2>
+<ul>
+  <li><strong>Execução do serviço solicitado:</strong> conta, login,
+  sincronização, compartilhamento em equipe, backup operacional e suporte.</li>
+  <li><strong>Consentimento ou ação do usuário:</strong> permissões do aparelho,
+  fotos anexadas, participação em equipe e presença ao vivo.</li>
+  <li><strong>Legítimo interesse e segurança:</strong> prevenção a abuso,
+  integridade de acesso, diagnóstico de falhas, logs mínimos e proteção contra
+  perda de dados.</li>
+  <li><strong>Obrigação legal:</strong> quando necessário cumprir lei, ordem
+  judicial ou requisição de autoridade competente.</li>
+</ul>
+
+<h2>12. Direitos do titular (LGPD)</h2>
+<p>Nos termos do art. 18 da Lei nº 13.709/2018, você pode solicitar, quando
+aplicável: confirmação de tratamento, acesso, correção, anonimização, bloqueio
+ou eliminação de dados desnecessários/excessivos, portabilidade, informação
+sobre compartilhamentos, revisão de decisões automatizadas, revogação de
+consentimento e oposição a tratamento irregular. Pedidos podem ser feitos pelo
+contato abaixo; responderemos no prazo legal aplicável e podemos pedir
+confirmação de identidade para proteger sua conta.</p>
+
+<h2>13. Crianças</h2>
 <p>O Strabo não é direcionado a crianças. O uso de Equipes deve ser feito
 por pessoas autorizadas pela organização responsável pela equipe.</p>
 
-<h2>11. Mudanças nesta política</h2>
+<h2>14. Mudanças nesta política</h2>
 <p>Se esta política mudar, a nova versão será publicada nesta página com
 a data atualizada.</p>
 
-<h2>12. Contato</h2>
+<h2>15. Contato e encarregado</h2>
 <p id="contato">Dúvidas sobre privacidade ou pedidos relacionados a dados:
 <a class="mail" href="#contato" data-txt data-u="suporte" data-d="agrippa.tec.br">suporte [arroba] agrippa.tec.br</a></p>
 
