@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "com.agrippatec.strabo",
       "sha256_cert_fingerprints": [
-        "5C:4C:46:B5:4E:92:DA:B8:22:6A:37:68:59:92:B4:AF:E9:1A:EB:C6:3B:36:6C:0F:87:BA:5D:09:8C:10:CE:31"
+        "5C:4C:46:B5:4E:92:DA:B8:22:6A:37:68:59:92:B4:AF:E9:1A:EB:C6:3B:36:6C:0F:87:BA:5D:09:8C:10:CE:31",
+        "2B:B7:F7:CF:27:4E:BC:D1:91:AA:73:38:38:03:D4:5D:7D:EA:F7:F1:2E:C2:35:23:08:47:E0:AB:B3:47:7B:A1"
       ]
     }
   },
