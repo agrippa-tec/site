@@ -2,10 +2,6 @@
   "requiredPlugins": [
     "B:/Agrippa/agrippa-norma"
   ],
-  "forbiddenPlugins": [
-    "Isabela-Semeao/*",
-    "https://github.com/Isabela-Semeao/*"
-  ],
   "permissions": {
     "deny": [
       "Read(**/*.jks)",
