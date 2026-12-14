@@ -37,4 +37,4 @@ python -m http.server 8000 --bind 127.0.0.1
 Abrir `http://localhost:8000` (desktop e mobile) para confirmar layout e ausência de erros de console ou assets quebrados.
 
 - **Deploy:** GitHub Pages automático a partir da branch `main` (raiz). DNS no registro.br aponta `agrippa.tec.br` (registros A) e `www.agrippa.tec.br` → `agrippa-tec.github.io` (CNAME).
-- **Workflow:** segue a **Norma v0.3** (`B:\Agrippa\agrippa-norma\AGENTS.md` · PDF em `B:\Agrippa\agrippa-norma\docs\NORMA-estrutura-v0.3.pdf`).
+- **Workflow:** segue a **Norma v0.4** (`B:\Agrippa\agrippa-norma\AGENTS.md` · PDF em `B:\Agrippa\agrippa-norma\docs\NORMA-estrutura-v0.4.pdf`).

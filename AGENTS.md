@@ -37,4 +37,4 @@ GitHub Pages a partir da branch `main` (raiz, domínio em `CNAME`).
   quebrados.
 - Antes de commitar: conferir `git status` (garantir zero `_tmp-*` ou
   arquivos sensíveis) e revisar contra `REVIEW.md`.
-- **Workflow Norma T0–T3 e skills em `.agents/skills/`:** `B:\Agrippa\agrippa-norma\AGENTS.md` (na abertura de novo chat — inclusive `oi` — ou em `T2`/`T3`, se `perfis.json` estiver em `t3: null`, consulte `orchestrator_capabilities` e pergunte uma vez qual provedor/modelo o João quer nos papéis Júnior, Pleno e Sênior, com atalho para usar a sessão atual).
+- **Workflow Norma T0–T3 e skills em `.agents/skills/`:** `B:\Agrippa\agrippa-norma\AGENTS.md` (na abertura de novo chat — inclusive `oi` — ou em `T2`/`T3`, se `perfis.json` estiver em `t3: null`, consulte `orchestrator_capabilities` e pergunte via `ask_user_question`: usar o modelo atual em tudo ou escolher provedor conectado → modelo para Pesquisador, Planejador e Revisor).
