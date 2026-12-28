@@ -1,1 +1,11 @@
 include: [".well-known"]
+# Manter os comandos de verificação e guias de trabalho fora do site gerado.
+exclude:
+  - tools/
+  - t3.json
+  - AGENTS.md
+  - CLAUDE.md
+  - REVIEW.md
+  - README.md
+  - .devin/
+  - .github/

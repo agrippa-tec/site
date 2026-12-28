@@ -1,0 +1,16 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "name": "Norma · rápida",
+      "command": "python -B tools/check.py rapido",
+      "icon": "lint"
+    },
+    {
+      "name": "Norma · completa",
+      "command": "python -B tools/check.py completo",
+      "icon": "test"
+    }
+  ]
+}

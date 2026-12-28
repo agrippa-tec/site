@@ -1,0 +1,16 @@
+# Critérios de aceite e caminhos de risco. Exigência de aprovação depende do GitHub.
+/.github/ @agrippa-tec
+/.codex/ @agrippa-tec
+/.devin/ @agrippa-tec
+/.claude/ @agrippa-tec
+/.agents/ @agrippa-tec
+/AGENTS.md @agrippa-tec
+/CLAUDE.md @agrippa-tec
+/REVIEW.md @agrippa-tec
+/t3.json @agrippa-tec
+/.gitignore @agrippa-tec
+/.gitattributes @agrippa-tec
+/tools/ @agrippa-tec
+/scripts/ @agrippa-tec
+/docs/planos/ @agrippa-tec
+/_config.yml @agrippa-tec
