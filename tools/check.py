@@ -121,6 +121,43 @@ def ambiente() -> dict[str, str]:
     return env
 
 
+def contar_testes(etapa: tuple, texto: str) -> int | None:
+    """Aceita só o resumo final do executor previsto. Zero inclui saída inconclusiva."""
+    cmd = etapa[4:7]
+    if cmd != ("python", "-m", "unittest") and cmd[:2] != ("flutter", "test"):
+        return None
+    saida = re.sub(r"\x1b\[[0-9;]*m", "", texto).strip()
+    tempo = r"(?:[0-9]+:[0-9]{2}(?::[0-9]{2})? )?"
+    if cmd[:2] == ("flutter", "test"):
+        resumo = re.search(r"(?m)^" + tempo + r"\+([0-9]{1,9})(?: ~[0-9]+)?: All tests passed!\Z", saida)
+    else:
+        resumo = re.search(r"(?m)^Ran ([0-9]{1,9}) tests? in [0-9]+(?:\.[0-9]+)?s\s+"
+                           r"OK(?: \((?:skipped=[0-9]{1,9}(?:, expected failures=[0-9]{1,9})?"
+                           r"|expected failures=[0-9]{1,9})\))?\Z", saida)
+    if not resumo:
+        return 0
+    # Procure também finais truncados de qualquer uma das suítes antes do único sucesso.
+    anterior = saida[:resumo.start()]
+    if re.search(r"(?m)^[ \t]*(?:Ran\b|OK\b|FAILED\b)|All tests passed!"
+                 r"|: (?:Some tests failed|No tests ran|All tests skipped)\b", anterior):
+        return 0
+    barra = re.compile(tempo + r"\+[0-9]+(?: ~[0-9]+)?(?: -([0-9]+))?(?:: *|$)")
+    finais = ("All tests passed!", "Some tests failed", "No tests ran", "All tests skipped")
+    for linha in anterior.splitlines():
+        msg = linha.strip()
+        prefixo = barra.match(msg)
+        if prefixo:
+            if prefixo[1] and prefixo[1].strip("0"):
+                return 0
+            msg = msg[prefixo.end():]
+        # O nome normal de um teste pode começar com "All tests for ...".
+        if msg.startswith(finais) or (msg.startswith(("All", "Some", "No")) and
+                                      any(fim.startswith(msg) for fim in finais)):
+            return 0
+    ignorados = sum(map(int, re.findall(r"=([0-9]+)", resumo[0])))
+    return max(0, int(resumo[1]) - ignorados)
+
+
 def executar(etapa: tuple, env: dict[str, str]) -> dict:
     rotulo, _, pasta, limite, *cmd = etapa
     inicio = time.monotonic()
@@ -133,13 +170,12 @@ def executar(etapa: tuple, env: dict[str, str]) -> dict:
         if rc:
             info = f"saída {rc}. Repetir em {pasta}: {subprocess.list2cmdline(cmd)}"
         else:
-            achado = re.search(r"(?m)^Ran (\d+) tests? in ", p.stdout)
-            if achado and int(achado[1]) == 0:
-                rc, info = 1, "Nenhum teste encontrado."
-            elif achado:
-                info = achado[1] + " teste(s)"
-            elif m := re.search(r"\+(\d+).*All tests passed!", p.stdout):
-                info = m[1] + " teste(s)"
+            quantidade = contar_testes(etapa, p.stdout)
+            if quantidade == 0:
+                rc, info = 1, "Suíte sem teste aprovado ou sem resumo conclusivo."
+            elif quantidade is not None:
+                return dict(nome=rotulo, codigo=0, segundos=round(time.monotonic() - inicio, 2),
+                            detalhe=f"{quantidade} teste(s)", testes=quantidade)
             elif m := re.search(r"\b(\d+) idiomas, (\d+) chaves", p.stdout):
                 info = f"{m[1]} idiomas, {m[2]} chaves"
             else:
@@ -156,13 +192,20 @@ def main() -> int:
     ap.add_argument("modo", nargs="?", choices=("rapido", "completo", "release"), default="completo")
     ap.add_argument("--json", action="store_true", help="Resumo sem logs brutos.")
     ap.add_argument("--base", help="SHA independente. Havendo mudança de critério, encerra com código 3.")
+    ap.add_argument("--revisao", help="No modo completo, comprovar o SHA inteiro em uma cópia limpa.")
     args = ap.parse_args()
     inicio = time.monotonic()
-    saida = dict(projeto=PROJETO, modo=args.modo, revisao=None, protegidos=None, etapas=[], aviso="")
+    saida = dict(formato=2, projeto=PROJETO, modo=args.modo, revisao=None, revisao_conferida=False,
+                 protegidos=None, etapas=[], aviso="")
     rc = 0
     try:
         revisao, protegidos = guarda(args.base)
         saida.update(revisao=revisao, protegidos=protegidos)
+        if args.revisao is not None:
+            if args.modo != "completo" or args.revisao.lower() != revisao:
+                raise ValueError("Use completo --revisao com o SHA integral do HEAD a comprovar.")
+            if pendencias():
+                raise ValueError("A prova da revisão exige cópia e índice limpos antes dos testes.")
         saida["etapas"].append(dict(nome="Contrato do checkout", codigo=0,
                                     segundos=round(time.monotonic()-inicio, 2), detalhe="ok"))
         if args.modo == "release" and not MOBILE:
@@ -180,6 +223,8 @@ def main() -> int:
                 print(f"{'FALHA' if resultado['codigo'] else 'OK'} | {etapa[0]} | {resultado['detalhe']}", flush=True)
             if resultado["codigo"]:
                 rc = 1
+        if args.revisao is not None and pendencias():
+            raise ValueError("A cópia ou o índice mudou durante a prova da revisão.")
         if git("rev-parse", "HEAD").strip() != revisao:
             raise ValueError("A revisão mudou durante os testes. Valide de novo.")
         if args.modo == "release":
@@ -190,6 +235,7 @@ def main() -> int:
             saida["aviso"] += f" {protegidos} caminho(s) protegido(s). Exigir revisão independente."
             if args.base and not rc:
                 rc = 3
+        saida["revisao_conferida"] = args.revisao is not None and rc == 0
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         rc = 2
         saida["aviso"] = str(exc) if isinstance(exc, ValueError) else f"Pré-condição indisponível ({type(exc).__name__})."

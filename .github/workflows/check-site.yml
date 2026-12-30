@@ -35,4 +35,4 @@ jobs:
             echo "::warning::Caminhos protegidos alterados. Exija revisão independente antes de integrar."
           fi
       - name: Verificar a cópia em análise
-        run: python -B tools/check.py completo
+        run: python -B tools/check.py completo --revisao "$GITHUB_SHA"
